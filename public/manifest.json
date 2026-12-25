@@ -1,6 +1,6 @@
 {
-  "short_name": "Tax Services",
-  "name": "Accounting, GST & Income Tax Services",
+  "short_name": "H.N. Khandhar",
+  "name": "H.N. Khandhar — Accounting, GST & Income Tax Services",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,6 +20,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#14181f",
   "background_color": "#ffffff"
 }

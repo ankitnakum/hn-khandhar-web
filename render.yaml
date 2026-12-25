@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: hn-khandhar-web
+    runtime: node
+    buildCommand: npm install && npm run build && npm install --prefix server
+    startCommand: node server/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DB_PATH
+        value: data.db
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: SMTP_URL
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: NOTIFY_TO
+        sync: false
+    # Optional persistent disk (requires paid Render plan).
+    # If enabled, also change DB_PATH above to /var/data/data.db.
+    # disk:
+    #   name: sqlite-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

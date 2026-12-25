@@ -33,18 +33,43 @@ if (SMTP_URL && MAIL_FROM && NOTIFY_TO) {
 console.log(`Email alerts: ${notify ? 'on' : 'off (SMTP_URL, MAIL_FROM, NOTIFY_TO not all set)'}`);
 
 const origins = CORS_ORIGINS.split(',')
-  .map((o) => o.trim())
+  .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean);
+
+const resolvedDbPath = path.isAbsolute(DB_PATH)
+  ? DB_PATH
+  : path.resolve(__dirname, DB_PATH);
 
 const buildDir = path.join(__dirname, '../build');
 const build = fs.existsSync(buildDir) ? buildDir : null;
 
-require('./app')({
+const app = require('./app')({
   notify,
-  dbPath: DB_PATH,
+  dbPath: resolvedDbPath,
   email: ADMIN_EMAIL,
   hash: ADMIN_PASSWORD_HASH,
   origins,
   build,
   proxy: TRUST_PROXY === '1',
-}).listen(PORT, () => console.log(`Listening on http://localhost:${PORT}`));
+});
+
+const server = app.listen(PORT, () => {
+  console.log(`Listening on http://localhost:${PORT} (DB: ${resolvedDbPath})`);
+});
+
+// Graceful shutdown for Render restarts/deploys so SQLite closes cleanly
+const shutdown = (signal) => {
+  console.log(`${signal} received: closing server and database...`);
+  server.close(() => {
+    try {
+      app.locals.db?.close();
+    } catch (err) {
+      console.error('Error closing database:', err.message);
+    }
+    process.exit(0);
+  });
+  setTimeout(() => process.exit(1), 10000).unref();
+};
+
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));

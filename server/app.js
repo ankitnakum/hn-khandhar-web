@@ -1,5 +1,6 @@
 const express = require('express');
 const crypto = require('crypto');
+const fs = require('fs');
 const path = require('path');
 const { DatabaseSync } = require('node:sqlite');
 
@@ -9,8 +10,15 @@ const STATUSES = ['new', 'contacted', 'closed'];
 const SESSION_TTL_MS = 8 * 3600000;
 const RATE_WINDOW_MS = 600000;
 
+const normalizeOrigin = (o) => String(o || '').trim().replace(/\/+$/, '');
+
 module.exports = ({ dbPath, email, hash, origins = [], build, proxy, notify }) => {
+  if (dbPath && dbPath !== ':memory:') {
+    const dir = path.dirname(path.resolve(dbPath));
+    fs.mkdirSync(dir, { recursive: true });
+  }
   const db = new DatabaseSync(dbPath);
+  const allowedOrigins = new Set(origins.map(normalizeOrigin).filter(Boolean));
   db.exec(`CREATE TABLE IF NOT EXISTS enquiries(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
@@ -23,6 +31,7 @@ module.exports = ({ dbPath, email, hash, origins = [], build, proxy, notify }) =
   )`);
 
   const app = express();
+  app.locals.db = db;
   const sessions = new Map();
   const rateStores = [];
   app.disable('x-powered-by');
@@ -105,8 +114,8 @@ module.exports = ({ dbPath, email, hash, origins = [], build, proxy, notify }) =
     });
     if (req.secure) res.set('Strict-Transport-Security', 'max-age=31536000');
     if (req.path.startsWith('/api')) res.set('Cache-Control', 'no-store');
-    const o = req.get('origin');
-    if (o && origins.includes(o)) {
+    const o = normalizeOrigin(req.get('origin'));
+    if (o && allowedOrigins.has(o)) {
       res.set({
         'Access-Control-Allow-Origin': o,
         Vary: 'Origin',

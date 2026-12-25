@@ -16,9 +16,45 @@ import Tan from './Pages/Tan';
 import Homeloan from './Pages/Homelone';
 import Accounting from './Pages/Accounting';
 
-function ScrollToTop() {
+const PAGE_TITLES = {
+  '/': 'H.N. Khandhar — Accounting, GST & Income Tax Services',
+  '/about': 'About Us — H.N. Khandhar',
+  '/service': 'Our Services — H.N. Khandhar',
+  '/accounting': 'Accounting Services — H.N. Khandhar',
+  '/incometax': 'Income Tax Services — H.N. Khandhar',
+  '/gst': 'GST Registration & Return Services — H.N. Khandhar',
+  '/tds': 'TDS & TCS Services — H.N. Khandhar',
+  '/tan': 'TAN Registration Services — H.N. Khandhar',
+  '/servicepan': 'PAN Card Services — H.N. Khandhar',
+  '/homeloan': 'Home Loan Consultancy — H.N. Khandhar',
+  '/contact': 'Contact Us — H.N. Khandhar',
+  '/admin': 'Admin Portal — H.N. Khandhar',
+};
+
+function RouteManager() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
+    document.title = PAGE_TITLES[pathname] || PAGE_TITLES['/'];
+
+    // Update canonical URL per route (keep root canonical for unknown paths)
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical && PAGE_TITLES[pathname]) {
+      canonical.setAttribute('href', `https://hn-khandhar-web.onrender.com${pathname}`);
+    }
+
+    // Prevent search engines from indexing the admin login/dashboard page
+    let robots = document.querySelector('meta[name="robots"]');
+    if (pathname.startsWith('/admin')) {
+      if (!robots) {
+        robots = document.createElement('meta');
+        robots.setAttribute('name', 'robots');
+        document.head.appendChild(robots);
+      }
+      robots.setAttribute('content', 'noindex, nofollow');
+    } else if (robots) {
+      robots.remove();
+    }
+
     if (hash) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
@@ -37,7 +73,7 @@ function AppContent() {
 
   return (
     <>
-      <ScrollToTop />
+      <RouteManager />
       {!isAdmin && <Header />}
 
       <Routes>

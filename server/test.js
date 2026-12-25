@@ -1,24 +1,56 @@
-const test = require('node:test'), assert = require('node:assert'), crypto = require('crypto');
+const test = require('node:test');
+const assert = require('node:assert');
+const crypto = require('crypto');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
 const createApp = require('./app');
 
-test('auth, CRUD, validation, CORS and rate limit', async () => {
-  const salt = 'abc', password = crypto.randomBytes(12).toString('hex');
+test('auth, CRUD, validation, CORS, proxy headers and rate limit', async () => {
+  const salt = 'abc';
+  const password = crypto.randomBytes(12).toString('hex');
   const hash = `${salt}:${crypto.scryptSync(password, salt, 64).toString('hex')}`;
-  const server = createApp({ dbPath: ':memory:', email: 'a@b.test', hash, origins: ['http://ok.test'] }).listen(0);
+  const server = createApp({
+    dbPath: ':memory:',
+    email: 'a@b.test',
+    hash,
+    origins: ['https://hn-khandhar-web.onrender.com/'],
+    proxy: true,
+  }).listen(0);
   const url = `http://127.0.0.1:${server.address().port}/api`;
   let token = '';
-  const call = async (path, method = 'GET', body, origin = 'http://ok.test') => {
-    const res = await fetch(url + path, { method, body: body && JSON.stringify(body),
-      headers: { 'Content-Type': 'application/json', Origin: origin, Authorization: `Bearer ${token}` } });
+  const call = async (p, method = 'GET', body, origin = 'https://hn-khandhar-web.onrender.com', extraHeaders = {}) => {
+    const res = await fetch(url + p, {
+      method,
+      body: body && JSON.stringify(body),
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: origin,
+        Authorization: `Bearer ${token}`,
+        ...extraHeaders,
+      },
+    });
     return { status: res.status, headers: res.headers, json: await res.json().catch(() => null) };
   };
   const good = { name: 'A', email: 'a@b.test', phone: '9876543210', message: 'Hi' };
   try {
-    const health = await call('/health');
+    const health = await call('/health', 'GET', null, 'https://hn-khandhar-web.onrender.com', {
+      'X-Forwarded-Proto': 'https',
+    });
     assert.equal(health.status, 200);
     assert.equal(health.headers.get('x-content-type-options'), 'nosniff');
     assert.equal(health.headers.get('x-frame-options'), 'DENY');
-    assert.equal((await call('/health', 'GET', null, 'http://bad.test')).headers.get('access-control-allow-origin'), null);
+    assert.equal(health.headers.get('strict-transport-security'), 'max-age=31536000');
+    assert.equal(
+      health.headers.get('access-control-allow-origin'),
+      'https://hn-khandhar-web.onrender.com'
+    );
+    assert.equal(
+      (await call('/health', 'GET', null, 'http://bad.test')).headers.get('access-control-allow-origin'),
+      null
+    );
+    assert.equal((await call('/unknown')).status, 404);
+    assert.equal((await call('/unknown')).json.success, false);
     assert.equal((await call('/enquiries')).status, 401);
     assert.equal((await call('/enquiries/stats')).status, 401);
     assert.equal((await call('/auth/login', 'POST', { email: 'a@b.test', password: 'wrong' })).status, 401);
@@ -41,5 +73,40 @@ test('auth, CRUD, validation, CORS and rate limit', async () => {
     assert.equal(last.status, 429);
     await call('/auth/logout', 'POST');
     assert.equal((await call('/enquiries')).status, 401);
-  } finally { server.close(); }
+  } finally {
+    server.close();
+  }
+});
+
+test('auto-creates SQLite parent dir and serves SPA fallback for client routes', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hn-test-'));
+  const nestedDb = path.join(tmpDir, 'nested', 'dir', 'data.db');
+  const buildDir = path.join(tmpDir, 'build');
+  fs.mkdirSync(buildDir, { recursive: true });
+  fs.writeFileSync(path.join(buildDir, 'index.html'), '<!doctype html><title>SPA</title>');
+
+  const app = createApp({
+    dbPath: nestedDb,
+    email: 'a@b.test',
+    hash: 'abc:def',
+    build: buildDir,
+  });
+  const server = app.listen(0);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    assert.equal(fs.existsSync(nestedDb), true);
+    for (const route of ['/admin', '/homeloan', '/service']) {
+      const res = await fetch(base + route);
+      assert.equal(res.status, 200);
+      assert.match(await res.text(), /<title>SPA<\/title>/);
+    }
+    const apiRes = await fetch(base + '/api/does-not-exist');
+    assert.equal(apiRes.status, 404);
+    assert.match(apiRes.headers.get('content-type') || '', /application\/json/);
+    assert.equal((await apiRes.json()).success, false);
+  } finally {
+    server.close();
+    app.locals.db.close();
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

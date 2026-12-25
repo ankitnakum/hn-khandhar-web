@@ -8,8 +8,10 @@ services:
     envVars:
       - key: TRUST_PROXY
         value: "1"
-      - key: DB_PATH
-        value: data.db
+      - key: MONGODB_DB
+        value: hn_khandhar
+      - key: MONGODB_URI
+        sync: false
       - key: ADMIN_EMAIL
         sync: false
       - key: ADMIN_PASSWORD_HASH
@@ -22,9 +24,3 @@ services:
         sync: false
       - key: NOTIFY_TO
         sync: false
-    # Optional persistent disk (requires paid Render plan).
-    # If enabled, also change DB_PATH above to /var/data/data.db.
-    # disk:
-    #   name: sqlite-data
-    #   mountPath: /var/data
-    #   sizeGB: 1

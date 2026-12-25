@@ -1,8 +1,6 @@
 const express = require('express');
 const crypto = require('crypto');
-const fs = require('fs');
 const path = require('path');
-const { DatabaseSync } = require('node:sqlite');
 
 const MAX = { name: 100, email: 150, phone: 20, service: 50, message: 2000 };
 const RE = { email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, phone: /^\+?[0-9 -]{7,20}$/ };
@@ -12,28 +10,17 @@ const RATE_WINDOW_MS = 600000;
 
 const normalizeOrigin = (o) => String(o || '').trim().replace(/\/+$/, '');
 
-module.exports = ({ dbPath, email, hash, origins = [], build, proxy, notify }) => {
-  if (dbPath && dbPath !== ':memory:') {
-    const dir = path.dirname(path.resolve(dbPath));
-    fs.mkdirSync(dir, { recursive: true });
+module.exports = ({ store, email, hash, origins = [], build, proxy, notify }) => {
+  if (!store) {
+    throw new Error('Database store is required');
   }
-  const db = new DatabaseSync(dbPath);
-  const allowedOrigins = new Set(origins.map(normalizeOrigin).filter(Boolean));
-  db.exec(`CREATE TABLE IF NOT EXISTS enquiries(
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    email TEXT NOT NULL,
-    phone TEXT NOT NULL,
-    service TEXT NOT NULL,
-    message TEXT NOT NULL,
-    status TEXT NOT NULL DEFAULT 'new',
-    created_at TEXT DEFAULT CURRENT_TIMESTAMP
-  )`);
 
   const app = express();
-  app.locals.db = db;
+  app.locals.store = store;
   const sessions = new Map();
   const rateStores = [];
+  const allowedOrigins = new Set(origins.map(normalizeOrigin).filter(Boolean));
+
   app.disable('x-powered-by');
   if (proxy) app.set('trust proxy', 1);
 
@@ -75,7 +62,7 @@ module.exports = ({ dbPath, email, hash, origins = [], build, proxy, notify }) =
     const t = token(req);
     const expiry = sessions.get(t);
     if (expiry && expiry > Date.now()) return next();
-    if (expiry) sessions.delete(t); // expired token cleanup
+    if (expiry) sessions.delete(t);
     return fail(res, 401, 'Please sign in');
   };
 
@@ -96,14 +83,6 @@ module.exports = ({ dbPath, email, hash, origins = [], build, proxy, notify }) =
     }
     return { v };
   };
-
-  const parseId = (raw) => {
-    if (!/^\d+$/.test(String(raw))) return null;
-    const n = Number(raw);
-    return Number.isSafeInteger(n) && n > 0 ? n : null;
-  };
-
-  const find = (id) => db.prepare('SELECT * FROM enquiries WHERE id=?').get(id);
 
   app.use((req, res, next) => {
     res.set({
@@ -128,9 +107,14 @@ module.exports = ({ dbPath, email, hash, origins = [], build, proxy, notify }) =
 
   app.use(express.json({ limit: '10kb' }));
 
-  app.get('/api/health', (req, res) => {
-    db.prepare('SELECT 1').get();
-    ok(res, { status: 'ok' });
+  app.get('/api/health', async (req, res) => {
+    try {
+      await store.ping();
+      return ok(res, { status: 'ok', database: 'connected' });
+    } catch (err) {
+      console.error('Health check database ping failed:', err.code || err.name);
+      return fail(res, 503, 'Database unavailable');
+    }
   });
 
   app.post('/api/auth/login', limit(10), (req, res) => {
@@ -157,74 +141,46 @@ module.exports = ({ dbPath, email, hash, origins = [], build, proxy, notify }) =
     ok(res, null);
   });
 
-  app.post('/api/enquiries', limit(10), (req, res) => {
+  app.post('/api/enquiries', limit(10), async (req, res) => {
     const { v, error } = clean(req.body);
     if (error) return fail(res, 400, error);
-    const r = db
-      .prepare('INSERT INTO enquiries(name,email,phone,service,message) VALUES(?,?,?,?,?)')
-      .run(v.name, v.email, v.phone, v.service, v.message);
+    const id = await store.create(v);
     notify?.(v)?.catch((e) => console.error('Email notification failed:', e.code || e.message));
-    ok(res, { id: Number(r.lastInsertRowid) }, 201);
+    ok(res, { id }, 201);
   });
 
-  app.get('/api/enquiries/stats', admin, (req, res) => {
-    const rows = db.prepare('SELECT status, COUNT(*) as count FROM enquiries GROUP BY status').all();
-    const stats = { total: 0, new: 0, contacted: 0, closed: 0 };
-    for (const row of rows) {
-      if (STATUSES.includes(row.status)) stats[row.status] = Number(row.count);
-      stats.total += Number(row.count);
-    }
-    const byService = db
-      .prepare('SELECT service, COUNT(*) as count FROM enquiries GROUP BY service ORDER BY count DESC')
-      .all()
-      .map((r) => ({ service: r.service, count: Number(r.count) }));
-    ok(res, { ...stats, byService });
+  app.get('/api/enquiries/stats', admin, async (req, res) => {
+    const stats = await store.stats();
+    ok(res, stats);
   });
 
-  app.get('/api/enquiries', admin, (req, res) => {
-    const clauses = [];
-    const params = [];
-    if (req.query.status && STATUSES.includes(String(req.query.status))) {
-      clauses.push('status=?');
-      params.push(String(req.query.status));
-    }
-    if (req.query.service && typeof req.query.service === 'string' && req.query.service.trim()) {
-      clauses.push('service=?');
-      params.push(req.query.service.trim());
-    }
-    if (req.query.q && typeof req.query.q === 'string' && req.query.q.trim()) {
-      const like = `%${req.query.q.trim()}%`;
-      clauses.push('(name LIKE ? OR email LIKE ? OR phone LIKE ? OR service LIKE ? OR message LIKE ?)');
-      params.push(like, like, like, like, like);
-    }
-    const where = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';
-    ok(res, db.prepare(`SELECT * FROM enquiries ${where} ORDER BY id DESC`).all(...params));
+  app.get('/api/enquiries', admin, async (req, res) => {
+    const rows = await store.list({
+      status: req.query.status,
+      service: req.query.service,
+      q: req.query.q,
+    });
+    ok(res, rows);
   });
 
-  app.get('/api/enquiries/:id', admin, (req, res) => {
-    const id = parseId(req.params.id);
-    if (!id) return fail(res, 400, 'Invalid id');
-    const row = find(id);
+  app.get('/api/enquiries/:id', admin, async (req, res) => {
+    if (!store.isValidId(req.params.id)) return fail(res, 400, 'Invalid id');
+    const row = await store.getById(req.params.id);
     row ? ok(res, row) : fail(res, 404, 'Not found');
   });
 
-  app.patch('/api/enquiries/:id', admin, (req, res) => {
-    const id = parseId(req.params.id);
-    if (!id) return fail(res, 400, 'Invalid id');
+  app.patch('/api/enquiries/:id', admin, async (req, res) => {
+    if (!store.isValidId(req.params.id)) return fail(res, 400, 'Invalid id');
     const { v, error } = clean(req.body, true);
     if (error || !Object.keys(v).length) return fail(res, 400, error || 'Nothing to update');
-    if (!find(id)) return fail(res, 404, 'Not found');
-    const fields = Object.keys(v).map((k) => `${k}=?`).join(', ');
-    db.prepare(`UPDATE enquiries SET ${fields} WHERE id=?`).run(...Object.values(v), id);
-    ok(res, find(id));
+    const updated = await store.updateById(req.params.id, v);
+    updated ? ok(res, updated) : fail(res, 404, 'Not found');
   });
 
-  app.delete('/api/enquiries/:id', admin, (req, res) => {
-    const id = parseId(req.params.id);
-    if (!id) return fail(res, 400, 'Invalid id');
-    db.prepare('DELETE FROM enquiries WHERE id=?').run(id).changes
-      ? ok(res, null)
-      : fail(res, 404, 'Not found');
+  app.delete('/api/enquiries/:id', admin, async (req, res) => {
+    if (!store.isValidId(req.params.id)) return fail(res, 400, 'Invalid id');
+    const deleted = await store.deleteById(req.params.id);
+    deleted ? ok(res, null) : fail(res, 404, 'Not found');
   });
 
   app.use('/api', (req, res) => fail(res, 404, 'Not found'));
@@ -238,7 +194,7 @@ module.exports = ({ dbPath, email, hash, origins = [], build, proxy, notify }) =
   }
 
   app.use((err, req, res, next) => {
-    if (!err.status) console.error(err);
+    if (!err.status) console.error('Server error:', err.code || err.name);
     fail(res, err.status || 500, err.status ? 'Invalid request' : 'Server error');
   });
 

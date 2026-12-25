@@ -1,11 +1,14 @@
 const path = require('path');
 const fs = require('fs');
+const { createMongoStore, DEFAULT_DB_NAME } = require('./db');
+const createApp = require('./app');
 
 const {
   ADMIN_EMAIL,
   ADMIN_PASSWORD_HASH = '',
+  MONGODB_URI,
+  MONGODB_DB = DEFAULT_DB_NAME,
   CORS_ORIGINS = '',
-  DB_PATH = 'data.db',
   PORT = 5000,
   TRUST_PROXY,
   SMTP_URL,
@@ -14,7 +17,11 @@ const {
 } = process.env;
 
 if (!ADMIN_EMAIL || !/^[a-f0-9]+:[a-f0-9]{128}$/i.test(ADMIN_PASSWORD_HASH)) {
-  throw new Error('Set ADMIN_EMAIL and ADMIN_PASSWORD_HASH (run: npm run hash)');
+  throw new Error('Set ADMIN_EMAIL and ADMIN_PASSWORD_HASH (run: npm run hash --prefix server)');
+}
+
+if (!MONGODB_URI) {
+  throw new Error('Set MONGODB_URI in server/.env or your host environment variables');
 }
 
 let notify;
@@ -36,40 +43,50 @@ const origins = CORS_ORIGINS.split(',')
   .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
-const resolvedDbPath = path.isAbsolute(DB_PATH)
-  ? DB_PATH
-  : path.resolve(__dirname, DB_PATH);
-
 const buildDir = path.join(__dirname, '../build');
 const build = fs.existsSync(buildDir) ? buildDir : null;
 
-const app = require('./app')({
-  notify,
-  dbPath: resolvedDbPath,
-  email: ADMIN_EMAIL,
-  hash: ADMIN_PASSWORD_HASH,
-  origins,
-  build,
-  proxy: TRUST_PROXY === '1',
-});
+async function start() {
+  let store;
+  try {
+    store = await createMongoStore({ uri: MONGODB_URI, dbName: MONGODB_DB });
+    console.log(`Connected to MongoDB database "${MONGODB_DB}"`);
+  } catch (err) {
+    // Log safe error summary only — never print MONGODB_URI or credentials
+    console.error('Failed to connect to MongoDB Atlas:', err.code || err.name);
+    process.exit(1);
+  }
 
-const server = app.listen(PORT, () => {
-  console.log(`Listening on http://localhost:${PORT} (DB: ${resolvedDbPath})`);
-});
-
-// Graceful shutdown for Render restarts/deploys so SQLite closes cleanly
-const shutdown = (signal) => {
-  console.log(`${signal} received: closing server and database...`);
-  server.close(() => {
-    try {
-      app.locals.db?.close();
-    } catch (err) {
-      console.error('Error closing database:', err.message);
-    }
-    process.exit(0);
+  const app = createApp({
+    store,
+    notify,
+    email: ADMIN_EMAIL,
+    hash: ADMIN_PASSWORD_HASH,
+    origins,
+    build,
+    proxy: TRUST_PROXY === '1',
   });
-  setTimeout(() => process.exit(1), 10000).unref();
-};
 
-process.on('SIGTERM', () => shutdown('SIGTERM'));
-process.on('SIGINT', () => shutdown('SIGINT'));
+  const server = app.listen(PORT, () => {
+    console.log(`Listening on http://localhost:${PORT}`);
+  });
+
+  // Graceful shutdown for Render restarts/deploys so MongoDB closes cleanly
+  const shutdown = (signal) => {
+    console.log(`${signal} received: closing server and MongoDB connection...`);
+    server.close(async () => {
+      try {
+        await store.close();
+      } catch (err) {
+        console.error('Error closing MongoDB connection:', err.code || err.name);
+      }
+      process.exit(0);
+    });
+    setTimeout(() => process.exit(1), 10000).unref();
+  };
+
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
+}
+
+start();

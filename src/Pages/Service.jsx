@@ -62,7 +62,7 @@ function Servicearea() {
         <div className="row justify-content-center">
           <div className="col-lg-7">
             <div className="section-title text-center">
-              <h6 className="sub-title">{"//"} OUR SERVICES</h6>
+              <p className="sub-title">{"//"} OUR SERVICES</p>
               <h2 className="title">Trusted And Experienced Tax Preparation</h2>
             </div>
           </div>
@@ -75,7 +75,7 @@ function Servicearea() {
                   <img src={svc.icon} alt={svc.title} />
                 </div>
                 <div className="details d-flex flex-column flex-grow-1">
-                  <h4><Link to={svc.to}>{svc.title}</Link></h4>
+                  <h3 className="h4"><Link to={svc.to}>{svc.title}</Link></h3>
                   <p className="text-muted mb-3 flex-grow-1">{svc.desc}</p>
                   <Link className="case-view-btn" to={svc.to}>
                     <span>View Details</span> +
@@ -112,24 +112,24 @@ function Workprocess() {
         </div>
         <div className="col-lg-5 offset-lg-1 align-self-center">
           <div className="section-title style-white mb-0 pd-top-100 pd-bottom-100 pe-lg-4">
-            <h6 className="sub-title">{"//"} Our Process</h6>
+            <p className="sub-title">{"//"} Our Process</p>
             <h2 className="title">Our Work Process</h2>
             <div className="media single-list-media style-2 mt-4">
               <div className="media-left">01</div>
               <div className="media-body align-self-center">
-                <h4>Make An Appointment</h4>
+                <h3 className="h4">Make An Appointment</h3>
               </div>
             </div>
             <div className="media single-list-media style-2 mt-4">
               <div className="media-left">02</div>
               <div className="media-body align-self-center">
-                <h4>Meet Our Professional</h4>
+                <h3 className="h4">Meet Our Professional</h3>
               </div>
             </div>
             <div className="media single-list-media style-2 mt-4">
               <div className="media-left">03</div>
               <div className="media-body align-self-center">
-                <h4>Dedicated Client Assistance</h4>
+                <h3 className="h4">Dedicated Client Assistance</h3>
               </div>
             </div>
             <div className="mt-4">

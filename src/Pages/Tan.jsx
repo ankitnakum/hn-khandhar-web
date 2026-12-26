@@ -85,30 +85,30 @@ function Tan() {
       <div className="counter-area bg-light pd-top-90 pb-5">
         <div className="container">
           <div className="counter-area-inner">
-            <h4 className="overlay-title">TAN</h4>
+            <p className="overlay-title" aria-hidden="true">TAN</p>
             <div className="row g-4">
               <div className="col-lg-3 col-md-6">
                 <div className="single-counter-inner text-center">
                   <h2><span className="counter">15</span> +</h2>
-                  <h6>Years Of Tax Consultancy Experience</h6>
+                  <h3 className="h6">Years Of Tax Consultancy Experience</h3>
                 </div>
               </div>
               <div className="col-lg-3 col-md-6">
                 <div className="single-counter-inner text-center">
                   <h2><span className="counter">1200</span> +</h2>
-                  <h6>Income Tax Returns Successfully Filed</h6>
+                  <h3 className="h6">Income Tax Returns Successfully Filed</h3>
                 </div>
               </div>
               <div className="col-lg-3 col-md-6">
                 <div className="single-counter-inner text-center">
                   <h2><span className="counter">800</span> +</h2>
-                  <h6>TAN Registrations &amp; Corrections</h6>
+                  <h3 className="h6">TAN Registrations &amp; Corrections</h3>
                 </div>
               </div>
               <div className="col-lg-3 col-md-6">
                 <div className="single-counter-inner text-center">
                   <h2><span className="counter">100</span> %</h2>
-                  <h6>Accurate &amp; Compliant Tax Filing</h6>
+                  <h3 className="h6">Accurate &amp; Compliant Tax Filing</h3>
                 </div>
               </div>
             </div>

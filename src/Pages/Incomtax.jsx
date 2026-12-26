@@ -89,29 +89,29 @@ function Incometex() {
       <div className="counter-area bg-light pd-top-90 pb-5">
         <div className="container">
           <div className="counter-area-inner">
-            <h4 className="overlay-title">Income</h4>
+            <p className="overlay-title" aria-hidden="true">Income</p>
             <div className="row g-4">
               <div className="col-lg-3 col-md-6">
                 <div className="single-counter-inner text-center">
                   <h2><span className="counter">15</span> +</h2>
-                  <h6>Years Of Tax Experience</h6>
+                  <h3 className="h6">Years Of Tax Experience</h3>
                 </div>
               </div>
               <div className="col-lg-3 col-md-6">
                 <div className="single-counter-inner text-center">
                   <h2><span className="counter">1200</span> +</h2>
-                  <h6>Income Tax Returns Filed</h6>
+                  <h3 className="h6">Income Tax Returns Filed</h3>
                 </div>
               </div>
               <div className="col-lg-3 col-md-6">
                 <div className="single-counter-inner text-center">
                   <h2><span className="counter">100</span> %</h2>
-                  <h6>Accurate Filing Assistance</h6>
+                  <h3 className="h6">Accurate Filing Assistance</h3>
                 </div>
               </div>
               <div className="col-lg-3 col-md-6">
                 <div className="single-counter-inner text-center">
-                  <h4>Professional Client Support</h4>
+                  <h3 className="h4">Professional Client Support</h3>
                 </div>
               </div>
             </div>

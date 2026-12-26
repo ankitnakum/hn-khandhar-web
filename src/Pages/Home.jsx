@@ -51,7 +51,7 @@ function Container(){
   <div className="banner-video-area banner-video-area-4 bg-relative">
     <div className="scroll-down">
       <a href="#about-area" aria-label="Scroll to about section">
-        <img src="/assets/img/icon/12.svg" alt="" />
+        <img src="/assets/img/icon/12.svg" alt="" width={24} height={48} />
       </a>
     </div> 
     <div className="slider banner-slider">
@@ -90,92 +90,92 @@ function Introarea(){
     <div className="row">
 
       {/* CARD 1 */}
-      <div className="col-lg-3 col-md-6 wow animated fadeInUp" data-wow-duration="1.5s" data-wow-delay="0.1s">
+      <div className="col-lg-3 col-md-6">
         <div className="intro-area-inner">
           <div className="thumb mb-4">
-            <img src="assets/img/icon/13.svg" alt="img" />
+            <img src="/assets/img/icon/13.svg" alt="" width={50} height={50} />
           </div>
 
           <div className="details">
-            <h4>Accounting Work</h4>
+            <h2 className="h4">Accounting Work</h2>
 
             <p>
               Professional accounting solutions for businesses,
               shops and individuals with accurate financial records.
             </p>
 
-            <Link className="read-more-text" to="/accounting">
+            <Link className="read-more-text" to="/accounting" aria-label="Accounting Work service details">
               <span className="hide-text">Service details</span>
-              <img src="/assets/img/icon/17.svg" alt="" />
+              <img src="/assets/img/icon/17.svg" alt="" width={18} height={18} />
             </Link>
           </div>
         </div>
       </div>
 
       {/* CARD 2 */}
-      <div className="col-lg-3 col-md-6 wow animated fadeInUp" data-wow-duration="1.5s" data-wow-delay="0.2s">
+      <div className="col-lg-3 col-md-6">
         <div className="intro-area-inner">
           <div className="thumb mb-4">
-            <img src="assets/img/icon/14.svg" alt="img" />
+            <img src="/assets/img/icon/14.svg" alt="" width={50} height={50} />
           </div>
 
           <div className="details">
-            <h4>GST & Income Tax</h4>
+            <h2 className="h4">GST &amp; Income Tax</h2>
 
             <p>
               Complete GST registration, GST return filing
               and Income Tax consultancy services.
             </p>
 
-            <Link className="read-more-text" to="/gst">
+            <Link className="read-more-text" to="/gst" aria-label="GST and Income Tax service details">
               <span className="hide-text">Service details</span>
-              <img src="/assets/img/icon/17.svg" alt="" />
+              <img src="/assets/img/icon/17.svg" alt="" width={18} height={18} />
             </Link>
           </div>
         </div>
       </div>
 
       {/* CARD 3 */}
-      <div className="col-lg-3 col-md-6 wow animated fadeInUp" data-wow-duration="1.5s" data-wow-delay="0.3s">
+      <div className="col-lg-3 col-md-6">
         <div className="intro-area-inner">
           <div className="thumb mb-4">
-            <img src="assets/img/icon/15.svg" alt="img" />
+            <img src="/assets/img/icon/15.svg" alt="" width={50} height={50} />
           </div>
 
           <div className="details">
-            <h4>TDS & TCS Services</h4>
+            <h2 className="h4">TDS &amp; TCS Services</h2>
 
             <p>
               Reliable TDS and TCS related services with
               proper documentation and tax compliance.
             </p>
 
-            <Link className="read-more-text" to="/tds">
+            <Link className="read-more-text" to="/tds" aria-label="TDS and TCS service details">
               <span className="hide-text">Service details</span>
-              <img src="/assets/img/icon/17.svg" alt="" />
+              <img src="/assets/img/icon/17.svg" alt="" width={18} height={18} />
             </Link>
           </div>
         </div>
       </div>
 
       {/* CARD 4 */}
-      <div className="col-lg-3 col-md-6 wow animated fadeInUp" data-wow-duration="1.5s" data-wow-delay="0.4s">
+      <div className="col-lg-3 col-md-6">
         <div className="intro-area-inner">
           <div className="thumb mb-4">
-            <img src="assets/img/icon/16.svg" alt="img" />
+            <img src="/assets/img/icon/16.svg" alt="" width={50} height={50} />
           </div>
 
           <div className="details">
-            <h4>PAN & TAN Services</h4>
+            <h2 className="h4">PAN &amp; TAN Services</h2>
 
             <p>
               Fast and professional PAN, TAN and
               financial consultancy solutions for clients.
             </p>
 
-            <Link className="read-more-text" to="/servicepan">
+            <Link className="read-more-text" to="/servicepan" aria-label="PAN and TAN service details">
               <span className="hide-text">Service details</span>
-              <img src="/assets/img/icon/17.svg" alt="" />
+              <img src="/assets/img/icon/17.svg" alt="" width={18} height={18} />
             </Link>
           </div>
         </div>
@@ -251,12 +251,12 @@ function Aboutarea(){
       >
         <div className="section-title mb-0 mt-5 mt-lg-0">
 
-          <h6 className="sub-title">
+          <p className="sub-title">
             About Our Services
-          </h6>
+          </p>
 
           <h2 className="title mb-4">
-            Complete Accounting, GST & Income Tax Solutions
+            Complete Accounting, GST &amp; Income Tax Solutions
           </h2>
 
           <img
@@ -351,12 +351,12 @@ function Planningarea(){
 
         <div className="section-title">
 
-          <h6 className="sub-title">
+          <p className="sub-title">
             Our Services
-          </h6>
+          </p>
 
           <h2 className="title mb-4">
-            Complete Accounting, GST & Income Tax Solutions
+            Complete Accounting, GST &amp; Income Tax Solutions
           </h2>
 
           <p className="content mb-4">
@@ -371,7 +371,7 @@ function Planningarea(){
 
             <div className="col-md-6 mb-3">
               <div className="service-box p-3 bg-white shadow-sm rounded">
-                <h5>Accounting Work</h5>
+                <h3 className="h5">Accounting Work</h3>
                 <p className="mb-0">
                   Professional bookkeeping and accounting services.
                 </p>
@@ -380,7 +380,7 @@ function Planningarea(){
 
             <div className="col-md-6 mb-3">
               <div className="service-box p-3 bg-white shadow-sm rounded">
-                <h5>GST Services</h5>
+                <h3 className="h5">GST Services</h3>
                 <p className="mb-0">
                   GST registration and return filing solutions.
                 </p>
@@ -389,7 +389,7 @@ function Planningarea(){
 
             <div className="col-md-6 mb-3">
               <div className="service-box p-3 bg-white shadow-sm rounded">
-                <h5>Income Tax</h5>
+                <h3 className="h5">Income Tax</h3>
                 <p className="mb-0">
                   Income tax return and consultancy support.
                 </p>
@@ -398,7 +398,7 @@ function Planningarea(){
 
             <div className="col-md-6 mb-3">
               <div className="service-box p-3 bg-white shadow-sm rounded">
-                <h5>PAN & TAN</h5>
+                <h3 className="h5">PAN &amp; TAN</h3>
                 <p className="mb-0">
                   PAN, TAN and TDS related services.
                 </p>
@@ -425,7 +425,7 @@ function Planningarea(){
 
         <div className="mt-4">
 
-          <h4>H.N. Khandhar</h4>
+          <h3 className="h4">H.N. Khandhar</h3>
 
           <p>
             Trusted Accounting & Tax Consultant
@@ -470,12 +470,12 @@ function Casestudy(){
       <div className="row align-items-center">
 
         <div className="col-lg-6 col-md-10">
-          <h6 className="sub-title">
+          <p className="sub-title">
             Our Professional Services
-          </h6>
+          </p>
 
           <h2 className="title">
-            Trusted Accounting & Tax Consultancy Solutions
+            Trusted Accounting &amp; Tax Consultancy Solutions
           </h2>
         </div>
 
@@ -514,11 +514,11 @@ function Casestudy(){
             <div className="row align-items-center">
 
               <div className="col-8">
-                <h5 className="text-white mb-0">
+                <h3 className="h5 text-white mb-0">
                   <Link to="/accounting">
                     Accounting Work
                   </Link>
-                </h5>
+                </h3>
               </div>
 
               <div className="col-4 text-end">
@@ -526,6 +526,8 @@ function Casestudy(){
                   <img
                     src="/assets/img/icon/17.svg"
                     alt=""
+                    width={18}
+                    height={18}
                   />
                 </Link>
               </div>
@@ -555,11 +557,11 @@ function Casestudy(){
             <div className="row align-items-center">
 
               <div className="col-8">
-                <h5 className="text-white mb-0">
+                <h3 className="h5 text-white mb-0">
                   <Link to="/gst">
                     GST &amp; Income Tax
                   </Link>
-                </h5>
+                </h3>
               </div>
 
               <div className="col-4 text-end">
@@ -567,6 +569,8 @@ function Casestudy(){
                   <img
                     src="/assets/img/icon/17.svg"
                     alt=""
+                    width={18}
+                    height={18}
                   />
                 </Link>
               </div>
@@ -596,11 +600,11 @@ function Casestudy(){
             <div className="row align-items-center">
 
               <div className="col-8">
-                <h5 className="text-white mb-0">
+                <h3 className="h5 text-white mb-0">
                   <Link to="/tds">
                     PAN, TAN &amp; TDS Services
                   </Link>
-                </h5>
+                </h3>
               </div>
 
               <div className="col-4 text-end">
@@ -608,6 +612,8 @@ function Casestudy(){
                   <img
                     src="/assets/img/icon/17.svg"
                     alt=""
+                    width={18}
+                    height={18}
                   />
                 </Link>
               </div>
@@ -682,9 +688,9 @@ function Teamarea(){
 
         <div className="section-title mb-0 mt-4 mt-lg-0">
 
-          <h6 className="sub-title">
+          <p className="sub-title">
             Professional Services
-          </h6>
+          </p>
 
           <h2 className="title">
             We Provide Trusted Financial Solutions

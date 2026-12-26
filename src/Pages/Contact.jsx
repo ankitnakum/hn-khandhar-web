@@ -145,7 +145,7 @@ function Contactpagearea() {
         <div className="contact-page-inner">
           <div className="row justify-content-center g-5">
             <div className="col-lg-6 pe-xl-5">
-              <h3 className="mb-4">Write a message</h3>
+              <h2 className="h3 mb-4">Write a message</h2>
               <form onSubmit={send} noValidate>
                 <div className="mb-3">
                   <div className="single-input-inner style-bg mb-0">
@@ -249,7 +249,7 @@ function Contactpagearea() {
 
             <div className="col-lg-6">
               <div className="section-title mb-0">
-                <h6 className="sub-title">Quick Contact</h6>
+                <p className="sub-title">Quick Contact</p>
                 <h2 className="title">
                   Professional Accounting, GST &amp; Income Tax Solutions
                 </h2>
@@ -266,11 +266,11 @@ function Contactpagearea() {
                   </div>
                   <div className="media-body align-self-center">
                     <p>Have any question?</p>
-                    <h5>
+                    <h3 className="h5">
                       <a href="tel:+919624454507" className="text-dark text-decoration-none">
                         +91 96244 54507
                       </a>
-                    </h5>
+                    </h3>
                   </div>
                 </div>
 
@@ -280,11 +280,11 @@ function Contactpagearea() {
                   </div>
                   <div className="media-body align-self-center">
                     <p>Write email</p>
-                    <h5 style={{ wordBreak: "break-word" }}>
+                    <h3 className="h5" style={{ wordBreak: "break-word" }}>
                       <a href="mailto:hemendrakhandhar@gmail.com" className="text-dark text-decoration-none">
                         hemendrakhandhar@gmail.com
                       </a>
-                    </h5>
+                    </h3>
                   </div>
                 </div>
 
@@ -294,10 +294,10 @@ function Contactpagearea() {
                   </div>
                   <div className="media-body align-self-center">
                     <p>Visit us</p>
-                    <h5>
+                    <h3 className="h5">
                       Shop No. 17, First Floor, Hotel Indraprasth, Porbandar,
                       Gujarat - 360575, India.
-                    </h5>
+                    </h3>
                     <p className="mb-1">Monday to Saturday: 10:00 AM to 8:00 PM</p>
                     <p>Sunday: By Appointment Only (office availability may vary)</p>
                     <a

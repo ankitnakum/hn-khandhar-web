@@ -101,7 +101,7 @@ function Introarea() {
                 </div>
 
                 <div className="details">
-                  <h4>Income Tax & GST Services</h4>
+                  <h2 className="h4">Income Tax &amp; GST Services</h2>
 
                   <p>
                     Professional services for Income Tax Return, GST Return,
@@ -124,7 +124,7 @@ function Introarea() {
                 </div>
 
                 <div className="details">
-                  <h4>Accounting & Financial Work</h4>
+                  <h2 className="h4">Accounting &amp; Financial Work</h2>
 
                   <p>
                     Complete accounting solutions for businesses with accurate
@@ -147,7 +147,7 @@ function Introarea() {
                 </div>
 
                 <div className="details">
-                  <h4>Trusted Tax Consultant</h4>
+                  <h2 className="h4">Trusted Tax Consultant</h2>
 
                   <p>
                     H.N. Khandhar <br />
@@ -206,9 +206,9 @@ function Aboutarea() {
             {/* Right Content */}
             <div className="col-lg-5 align-self-center">
               <div className="section-title about-section-title mb-0">
-                <h6 className="sub-title">
+                <p className="sub-title">
                   {"//"} TRUSTED ACCOUNTING &amp; TAX CONSULTANT
-                </h6>
+                </p>
 
                 <h2 className="title title-small">
                   Professional Accounting &amp; Taxation Services in Porbandar
@@ -278,11 +278,11 @@ function Calltoactionarea() {
             Trusted Accounting & Tax Solutions
           </h2>
 
-          <h5 className="small-title">
+          <h3 className="small-title">
             H.N. Khandhar provides professional services in 
             Income Tax, GST, TDS, TCS, PAN, TAN, Accounting 
             and other financial solutions with accuracy and trust.
-          </h5>
+          </h3>
 
           <p
             style={{

@@ -76,30 +76,30 @@ function Tds() {
       <div className="counter-area bg-light pd-top-90 pb-5">
         <div className="container">
           <div className="counter-area-inner">
-            <h2 className="overlay-title">TDS</h2>
+            <p className="overlay-title" aria-hidden="true">TDS</p>
             <div className="row g-4">
               <div className="col-lg-3 col-md-6">
                 <div className="single-counter-inner text-center">
                   <h2><span className="counter">15</span> +</h2>
-                  <h6>Years of Tax Compliance Experience</h6>
+                  <h3 className="h6">Years of Tax Compliance Experience</h3>
                 </div>
               </div>
               <div className="col-lg-3 col-md-6">
                 <div className="single-counter-inner text-center">
                   <h2><span className="counter">1200</span> +</h2>
-                  <h6>TDS Returns Successfully Filed</h6>
+                  <h3 className="h6">TDS Returns Successfully Filed</h3>
                 </div>
               </div>
               <div className="col-lg-3 col-md-6">
                 <div className="single-counter-inner text-center">
                   <h2><span className="counter">100</span> %</h2>
-                  <h6>Accurate Challan Reconciliation</h6>
+                  <h3 className="h6">Accurate Challan Reconciliation</h3>
                 </div>
               </div>
               <div className="col-lg-3 col-md-6">
                 <div className="single-counter-inner text-center">
-                  <h4>Professional Client Support</h4>
-                  <h6>Compliance Help</h6>
+                  <h3 className="h4">Professional Client Support</h3>
+                  <p className="h6 mb-0">Compliance Help</p>
                 </div>
               </div>
             </div>

@@ -65,6 +65,41 @@ img {
   height: auto;
 }
 
+/* Heading hierarchy compatibility rules (preserve exact original style.css appearance) */
+.single-counter-inner .h6 {
+  margin-bottom: 0;
+  font-weight: 600;
+}
+
+.single-list-media.style-2 .media-body .h4 {
+  color: #fff;
+}
+
+.single-service-inner .details .h4 {
+  margin-bottom: 45px;
+  position: relative;
+  transition: 0.4s;
+}
+
+.single-service-inner .details .h4:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -17px;
+  height: 1px;
+  width: 170px;
+  background: var(--heading-color);
+  transition: 0.4s;
+}
+
+.single-service-inner .details .h4:hover {
+  color: var(--main-color);
+}
+
+.single-service-inner .details .h4:hover:after {
+  background: var(--main-color);
+}
+
 .logo a {
   color: #ffffff;
   background-color: #191a1a;
@@ -81,11 +116,11 @@ img {
 ========================= */
 
 .navbar-area .navbar-nav li a.hn-nav-active {
-  color: #ff6600 !important;
+  color: #c2410c !important;
 }
 
 .navbar-area .navbar-nav li .sub-menu a.hn-sub-active {
-  color: #ff6600 !important;
+  color: #c2410c !important;
   font-weight: 600;
 }
 
@@ -212,8 +247,8 @@ img {
 }
 
 .hn-drawer-close:hover {
-  background: #ff6600;
-  border-color: #ff6600;
+  background: #c2410c;
+  border-color: #c2410c;
   color: #fff;
 }
 

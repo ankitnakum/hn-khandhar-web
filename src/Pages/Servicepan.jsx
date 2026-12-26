@@ -28,18 +28,9 @@ function Servicepan() {
         <div className="container">
           <div className="row justify-content-center">
             <div className="col-lg-8 col-md-10">
-              <span
-                style={{
-                  color: '#fa6400',
-                  fontSize: '15px',
-                  fontWeight: 600,
-                  letterSpacing: '1px',
-                  display: 'block',
-                  marginBottom: '12px',
-                }}
-              >
+              <p className="hn-eyebrow">
                 PAN CARD CONSULTANCY SERVICES
-              </span>
+              </p>
               <h1 className="hn-service-banner-title">PAN Card Services</h1>
               <p className="hn-service-banner-desc">
                 Professional PAN Card application, correction, update and
@@ -53,7 +44,7 @@ function Servicepan() {
 
       <div id="service-details-area" className="service-details bg-sky pd-bottom-100">
         <div className="container">
-          <img src="/assets/img/pan.png" className="hn-service-hero-img" alt="PAN Card Services" />
+          <img src="/assets/img/pan.webp" width={1200} height={799} fetchPriority="high" className="hn-service-hero-img" alt="PAN Card Services" />
           <h2>PAN Card Consultancy Services</h2>
           <p>
             H N Khandhar provides professional PAN Card consultancy services

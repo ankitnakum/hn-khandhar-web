@@ -25,8 +25,8 @@ function Banner(){
   <div className="container">
     <div className="row">
       <div className="col-xl-7 col-lg-9">
-        <h6>Hi, we’re H.N. Khandhar</h6>
-        <h2>Professional Accounting & Tax Services</h2>
+        <p className="hn-eyebrow">Hi, we’re H.N. Khandhar</p>
+        <h1>Professional Accounting &amp; Tax Services</h1>
       </div>
       <div className="col-xl-4 offset-xl-1 col-lg-9 mt-3 mt-xl-0 align-self-center">
         <p>  We provide complete Accounting, GST, Income Tax, TDS, TCS,
@@ -54,8 +54,17 @@ function Container(){
         <img src="/assets/img/icon/12.svg" alt="" />
       </a>
     </div> 
-    <div className="slider banner-slider">       
-      <div className="slide-item text-center" style={{backgroundImage: 'url("/assets/img/1.png.jpg")'}}>
+    <div className="slider banner-slider">
+      <div className="hn-hero-frame">
+        <img
+          src="/assets/img/1.webp"
+          alt="H.N. Khandhar Accounting and Tax Consultancy"
+          width={1280}
+          height={853}
+          className="hn-hero-img"
+          fetchPriority="high"
+          decoding="sync"
+        />
       </div>
     </div>
     <div className="banner-call">
@@ -197,14 +206,22 @@ function Aboutarea(){
 
           <img
             className="about-img-1 mb-3"
-            src="assets/img/3.png.jpg"
-            alt="img"
+            src="/assets/img/3.webp"
+            alt="Accounting work"
+            width={900}
+            height={600}
+            loading="lazy"
+            decoding="async"
           />
 
           <img
             className="about-img-1"
-            src="assets/img/5.png.jpg"
-            alt="img"
+            src="/assets/img/5.webp"
+            alt="Financial records"
+            width={900}
+            height={600}
+            loading="lazy"
+            decoding="async"
           />
 
           <Link
@@ -216,6 +233,10 @@ function Aboutarea(){
               className="about-img-video rotation_image"
               src="/assets/img/about/20.png"
               alt=""
+              width={160}
+              height={160}
+              loading="lazy"
+              decoding="async"
             />
           </Link>
 
@@ -239,8 +260,12 @@ function Aboutarea(){
           </h2>
 
           <img
-            src="assets/img/2.png.jpg"
-            alt="img"
+            src="/assets/img/2.webp"
+            alt="Complete accounting and tax solutions"
+            width={900}
+            height={599}
+            loading="lazy"
+            decoding="async"
           />
 
           <p className="content">
@@ -389,9 +414,13 @@ function Planningarea(){
       <div className="col-lg-6 text-center mt-5 mt-lg-0">
 
         <img
-          src="assets/img/6.png.jpg"
-          alt="img"
+          src="/assets/img/6.webp"
+          alt="H.N. Khandhar Accounting and Tax Consultant"
+          width={900}
+          height={600}
           className="img-fluid rounded shadow"
+          loading="lazy"
+          decoding="async"
         />
 
         <div className="mt-4">
@@ -472,8 +501,12 @@ function Casestudy(){
 
           <div className="thumb">
             <img
-              src="/assets/img/7.png.jpg"
+              src="/assets/img/7.webp"
               alt="Accounting Work"
+              width={800}
+              height={533}
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -509,8 +542,12 @@ function Casestudy(){
 
           <div className="thumb">
             <img
-              src="/assets/img/8.png.jpg"
+              src="/assets/img/8.webp"
               alt="GST and Income Tax"
+              width={800}
+              height={534}
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -546,8 +583,12 @@ function Casestudy(){
 
           <div className="thumb">
             <img
-              src="/assets/img/6.png.jpg"
+              src="/assets/img/6.webp"
               alt="PAN, TAN and TDS Services"
+              width={900}
+              height={600}
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -593,28 +634,36 @@ function Teamarea(){
         id: 'accounting',
         title: 'Accounting Work',
         subtitle: 'Professional bookkeeping & accounting services',
-        img: '/assets/img/14.png.jpg',
+        img: '/assets/img/14.webp',
+        w: 900,
+        h: 1350,
         alt: 'Accounting Work',
       },
       {
         id: 'gst',
         title: 'GST & Income Tax',
         subtitle: 'GST registration & tax return filing',
-        img: '/assets/img/about/25.png',
+        img: '/assets/img/about/25.webp',
+        w: 690,
+        h: 736,
         alt: 'GST and Income Tax',
       },
       {
         id: 'pan',
         title: 'PAN, TAN & TDS',
         subtitle: 'Reliable taxation & compliance services',
-        img: '/assets/img/about/24.png',
+        img: '/assets/img/about/24.webp',
+        w: 690,
+        h: 736,
         alt: 'PAN, TAN and TDS',
       },
       {
         id: 'consultancy',
         title: 'Financial Consultancy',
         subtitle: 'Expert business & financial guidance',
-        img: '/assets/img/about/25.png',
+        img: '/assets/img/about/25.webp',
+        w: 690,
+        h: 736,
         alt: 'Financial Consultancy',
       },
     ];
@@ -671,7 +720,11 @@ function Teamarea(){
             <img
               src={current.img}
               alt={current.alt}
+              width={current.w}
+              height={current.h}
               className="img-fluid rounded shadow"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>

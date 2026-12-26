@@ -49,6 +49,9 @@ function Header() {
 
   return (
     <>
+      <a href="#main-content" className="hn-skip-link">
+        Skip to main content
+      </a>
       <nav className={`navbar navbar-area navbar-area-2 navbar-expand-lg ${scrolled ? "sticky-active" : ""}`}>
         <div className="container nav-container navbar-bg">
           <div className="responsive-mobile-menu">
@@ -76,7 +79,7 @@ function Header() {
               aria-label="Open firm information drawer"
               onClick={() => setDrawerOpen(true)}
             >
-              <img src="/assets/img/icon/11.svg" alt="" />
+              <img src="/assets/img/icon/11.svg" alt="" width={24} height={24} />
             </button>
           </div>
 
@@ -145,83 +148,88 @@ function Header() {
               aria-label="Open side menu"
               onClick={() => setDrawerOpen(true)}
             >
-              <img src="/assets/img/icon/11.svg" alt="" />
+              <img src="/assets/img/icon/11.svg" alt="" width={24} height={24} />
             </button>
           </div>
         </div>
       </nav>
 
-      {/* Slide-out Quick Info Drawer */}
-      <div
-        className={`hn-drawer-backdrop ${drawerOpen ? "open" : ""}`}
-        onClick={() => setDrawerOpen(false)}
-        aria-hidden={!drawerOpen}
-      />
-      <aside
-        className={`hn-drawer ${drawerOpen ? "open" : ""}`}
-        aria-label="Firm information and quick navigation"
-        aria-hidden={!drawerOpen}
-      >
-        <div className="hn-drawer-header">
-          <h4 className="mb-0">H.N. Khandhar</h4>
-          <button
-            type="button"
-            className="hn-drawer-close"
-            aria-label="Close side menu"
+      {/* Slide-out Quick Info Drawer (only mounted when open so no focusable elements live inside aria-hidden) */}
+      {drawerOpen && (
+        <>
+          <div
+            className="hn-drawer-backdrop open"
             onClick={() => setDrawerOpen(false)}
+            aria-hidden="true"
+          />
+          <aside
+            className="hn-drawer open"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Firm information and quick navigation"
           >
-            <i className="fas fa-times" />
-          </button>
-        </div>
+            <div className="hn-drawer-header">
+              <h2 className="h4 mb-0">H.N. Khandhar</h2>
+              <button
+                type="button"
+                className="hn-drawer-close"
+                aria-label="Close side menu"
+                onClick={() => setDrawerOpen(false)}
+              >
+                <i className="fas fa-times" aria-hidden="true" />
+              </button>
+            </div>
 
-        <p className="hn-drawer-desc">
-          Professional Accounting, GST, Income Tax, TDS, TCS, PAN, TAN and Home Loan
-          consultancy services in Porbandar, Gujarat.
-        </p>
+            <p className="hn-drawer-desc">
+              Professional Accounting, GST, Income Tax, TDS, TCS, PAN, TAN and Home Loan
+              consultancy services in Porbandar, Gujarat.
+            </p>
 
-        <div className="hn-drawer-section">
-          <h6>Our Services</h6>
-          <ul className="hn-drawer-links">
-            {SERVICE_LINKS.filter((s) => s.to !== "/service").map((item) => (
-              <li key={item.to}>
-                <Link to={item.to}>
-                  <i className="fas fa-arrow-right me-2" />
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+            <div className="hn-drawer-section">
+              <h3 className="hn-drawer-heading">Our Services</h3>
+              <ul className="hn-drawer-links">
+                {SERVICE_LINKS.filter((s) => s.to !== "/service").map((item) => (
+                  <li key={item.to}>
+                    <Link to={item.to}>
+                      <i className="fas fa-arrow-right me-2" aria-hidden="true" />
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-        <div className="hn-drawer-section">
-          <h6>Contact Details</h6>
-          <p className="mb-2">
-            <i className="fas fa-location-dot me-2 text-warning" />
-            Shop No. 17, First Floor, Hotel Indraprasth, Porbandar, Gujarat - 360575, India.
-          </p>
-          <p className="mb-2">
-            <i className="fas fa-phone me-2 text-warning" />
-            <a href="tel:+919624454507">+91 96244 54507</a>
-          </p>
-          <p className="mb-2">
-            <i className="fas fa-envelope me-2 text-warning" />
-            <a href="mailto:hemendrakhandhar@gmail.com">hemendrakhandhar@gmail.com</a>
-          </p>
-          <p className="mb-0">
-            <i className="fas fa-clock me-2 text-warning" />
-            Mon–Sat: 10:00 AM – 8:00 PM
-          </p>
-        </div>
+            <div className="hn-drawer-section">
+              <h3 className="hn-drawer-heading">Contact Details</h3>
+              <p className="mb-2">
+                <i className="fas fa-location-dot me-2 hn-accent-icon" aria-hidden="true" />
+                Shop No. 17, First Floor, Hotel Indraprasth, Porbandar, Gujarat - 360575, India.
+              </p>
+              <p className="mb-2">
+                <i className="fas fa-phone me-2 hn-accent-icon" aria-hidden="true" />
+                <a href="tel:+919624454507">+91 96244 54507</a>
+              </p>
+              <p className="mb-2">
+                <i className="fas fa-envelope me-2 hn-accent-icon" aria-hidden="true" />
+                <a href="mailto:hemendrakhandhar@gmail.com">hemendrakhandhar@gmail.com</a>
+              </p>
+              <p className="mb-0">
+                <i className="fas fa-clock me-2 hn-accent-icon" aria-hidden="true" />
+                Mon–Sat: 10:00 AM – 8:00 PM
+              </p>
+            </div>
 
-        <div className="hn-drawer-actions">
-          <Link to="/contact" className="btn btn-black border-radius w-100 mb-2">
-            Book Consultation
-          </Link>
-          <Link to="/admin" className="btn btn-outline-dark border-radius w-100">
-            Admin Portal
-          </Link>
-        </div>
-      </aside>
+            <div className="hn-drawer-actions">
+              <Link to="/contact" className="btn btn-black border-radius w-100 mb-2">
+                Book Consultation
+              </Link>
+              <Link to="/admin" className="btn btn-outline-dark border-radius w-100">
+                Admin Portal
+              </Link>
+            </div>
+          </aside>
+        </>
+      )}
     </>
   );
 }

@@ -17,12 +17,12 @@ function Bannerarea() {
     <>
       <div className="banner-area pd-bottom-120 banner-small-inner bg-light bg-relative bg-cover">
         <div className="container">
-          <h4>About Our Services</h4>
+          <p className="hn-eyebrow">About Our Services</p>
 
-          <h3>
-            We provide professional Accounting, GST & Income Tax consultancy
+          <h1 className="hn-service-banner-title">
+            We provide professional Accounting, GST &amp; Income Tax consultancy
             services for businesses and individuals.
-          </h3>
+          </h1>
 
           <div className="row">
             <div className="col-lg-6 mt-lg-4 pt-lg-2">
@@ -57,14 +57,16 @@ function Bglight() {
             <div className="slider banner-slider">
               <div
                 className="slide-item text-center"
-                style={{ backgroundImage: 'url("assets/img/bg/2.png")' }}
+                style={{ backgroundImage: 'url("/assets/img/bg/2.webp")' }}
               >
                 <a
                   className="video-play-btn"
-                  href="https://www.youtube.com/embed/Wimkqo8gDZ0"
-                  data-effect="mfp-zoom-in"
+                  href="https://www.youtube.com/watch?v=Wimkqo8gDZ0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Watch firm introduction video"
                 >
-                  <i className="fa fa-play" />
+                  <i className="fa fa-play" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -191,8 +193,12 @@ function Aboutarea() {
               <div className="about-thumb-area pb-0 pe-0 me-0 text-center">
                 <img
                   className="about-img-1 img-fluid rounded shadow"
-                  src="/assets/img/about/14.png"
+                  src="/assets/img/about/14.webp"
                   alt="H.N. Khandhar"
+                  width={784}
+                  height={677}
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>

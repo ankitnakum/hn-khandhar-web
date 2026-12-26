@@ -29,10 +29,10 @@ function Bannerarea() {
       <div className="container">
         <div className="row justify-content-center">
           <div className="col-lg-8">
-            <h4>Contact Information</h4>
-            <h3 className="hn-service-banner-title">
+            <p className="hn-eyebrow">Contact Information</p>
+            <h1 className="hn-service-banner-title">
               Get Professional Accounting, GST &amp; Income Tax Support
-            </h3>
+            </h1>
             <p className="mt-3 hn-service-banner-desc">
               We provide trusted accounting work, GST registration, Income Tax
               return, PAN, TAN, TDS and financial consultancy services with

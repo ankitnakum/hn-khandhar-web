@@ -76,23 +76,31 @@ function AppContent() {
       <RouteManager />
       {!isAdmin && <Header />}
 
-      <Routes>
-        <Route path="/admin" element={<Admin />} />
-        <Route path="/" element={<Home />} />
-        <Route path="/service" element={<Service />} />
-        <Route path="/servicedetails" element={<Navigate to="/service" replace />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/servicepan" element={<Servicepan />} />
-        <Route path="/incometax" element={<Incometax />} />
-        <Route path="/gst" element={<Gst />} />
-        <Route path="/tds" element={<Tds />} />
-        <Route path="/tan" element={<Tan />} />
-        <Route path="/homeloan" element={<Homeloan />} />
-        <Route path="/homelone" element={<Navigate to="/homeloan" replace />} />
-        <Route path="/accounting" element={<Accounting />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      {isAdmin ? (
+        <Routes>
+          <Route path="/admin" element={<Admin />} />
+          <Route path="*" element={<Navigate to="/admin" replace />} />
+        </Routes>
+      ) : (
+        <main id="main-content">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/service" element={<Service />} />
+            <Route path="/servicedetails" element={<Navigate to="/service" replace />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/servicepan" element={<Servicepan />} />
+            <Route path="/incometax" element={<Incometax />} />
+            <Route path="/gst" element={<Gst />} />
+            <Route path="/tds" element={<Tds />} />
+            <Route path="/tan" element={<Tan />} />
+            <Route path="/homeloan" element={<Homeloan />} />
+            <Route path="/homelone" element={<Navigate to="/homeloan" replace />} />
+            <Route path="/accounting" element={<Accounting />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
+      )}
 
       {!isAdmin && <Footer />}
     </>

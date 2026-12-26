@@ -28,12 +28,12 @@ function Incometex() {
         <div className="container">
           <div className="row justify-content-center">
             <div className="col-lg-9 col-md-10">
-              <h4 style={{ color: '#fa6400', fontWeight: 600, letterSpacing: '1px', marginBottom: '15px' }}>
+              <p className="hn-eyebrow">
                 INCOME TAX CONSULTANCY SERVICES
-              </h4>
-              <h3 className="hn-service-banner-title">
+              </p>
+              <h1 className="hn-service-banner-title">
                 Professional Income Tax Return Filing &amp; Tax Consultancy Services
-              </h3>
+              </h1>
               <p className="hn-service-banner-desc">
                 H N Khandhar provides trusted Income Tax services including
                 Income Tax Return Filing, Tax Consultancy, Tax Planning,
@@ -52,7 +52,7 @@ function Incometex() {
 
       <div id="service-details-area" className="service-details bg-sky pd-bottom-100">
         <div className="container">
-          <img src="/assets/img/tax.png" className="hn-service-hero-img" alt="Income Tax Consultancy" />
+          <img src="/assets/img/tax.webp" width={1200} height={800} fetchPriority="high" className="hn-service-hero-img" alt="Income Tax Consultancy" />
           <h2>Expert Income Tax Return Filing &amp; Consultancy Services</h2>
           <p>
             H N Khandhar offers professional Income Tax consultancy services

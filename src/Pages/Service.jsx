@@ -27,11 +27,11 @@ function Bannerarea() {
     <div className="banner-area bg-relative pd-bottom-120 banner-small-inner bg-light bg-cover text-center">
       <img className="left_image_bounce position-bottom-left" src="/assets/img/about/4.png" alt="" />
       <div className="container">
-        <h4>Our Services</h4>
-        <h3>No matter the challenge, we build on what we know works and elevate your vision of success</h3>
+        <p className="hn-eyebrow">Our Services</p>
+        <h1 className="hn-service-banner-title">No matter the challenge, we build on what we know works and elevate your vision of success</h1>
         <div className="scroll-down top_image_bounce">
           <a href="#service-area" aria-label="Scroll to services list">
-            <img src="/assets/img/icon/12.svg" alt="" />
+            <img src="/assets/img/icon/12.svg" alt="" width={24} height={48} />
           </a>
         </div>
       </div>
@@ -42,7 +42,14 @@ function Bannerarea() {
 function Banner() {
   return (
     <div className="banner-area">
-      <img src="/assets/img/bg/14.png" alt="H.N. Khandhar Services" className="w-100" />
+      <img
+        src="/assets/img/bg/14.webp"
+        alt="H.N. Khandhar Services"
+        width={1280}
+        height={366}
+        className="w-100"
+        fetchPriority="high"
+      />
     </div>
   );
 }
@@ -89,7 +96,15 @@ function Workprocess() {
       <div className="row g-0">
         <div className="col-lg-6">
           <div className="work-process-thumb">
-            <img src="/assets/img/service/7.png" alt="Our Work Process" className="w-100" />
+            <img
+              src="/assets/img/service/7.webp"
+              alt="Our Work Process"
+              width={900}
+              height={715}
+              className="w-100"
+              loading="lazy"
+              decoding="async"
+            />
             <div className="quote-wrap">
               <h4>Quality, Trust, and Expertise</h4>
             </div>

@@ -51,7 +51,7 @@ function Footer() {
               {/* QUICK LINKS */}
               <div className="col-lg-2 col-md-6">
                 <div className="footer-box">
-                  <h4 className="footer-title">Quick Links</h4>
+                  <h3 className="footer-title">Quick Links</h3>
                   <ul className="hn-footer-links">
                     <li><Link to="/">Home</Link></li>
                     <li><Link to="/about">About Us</Link></li>
@@ -68,7 +68,7 @@ function Footer() {
               {/* OFFICE DETAILS */}
               <div className="col-lg-4 col-md-6">
                 <div className="footer-box">
-                  <h4 className="footer-title">Office Address</h4>
+                  <h3 className="footer-title">Office Address</h3>
 
                   <div className="footer-contact-item">
                     <span>
@@ -113,7 +113,7 @@ function Footer() {
               {/* WORKING HOURS */}
               <div className="col-lg-3 col-md-6">
                 <div className="footer-box">
-                  <h4 className="footer-title">Working Hours</h4>
+                  <h3 className="footer-title">Working Hours</h3>
                   <div className="working-hours">
                     <div className="work-row">
                       <span>Mon – Sat</span>

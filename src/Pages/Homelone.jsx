@@ -28,12 +28,12 @@ function Homelone() {
         <div className="container">
           <div className="row justify-content-center">
             <div className="col-lg-9 col-md-10">
-              <h4 style={{ color: '#fa6400', fontWeight: 600, letterSpacing: '1px', marginBottom: '15px' }}>
+              <p className="hn-eyebrow">
                 HOME LOAN CONSULTANCY SERVICES
-              </h4>
-              <h3 className="hn-service-banner-title">
+              </p>
+              <h1 className="hn-service-banner-title">
                 Easy &amp; Fast Home Loan Approval Assistance
-              </h3>
+              </h1>
               <p className="hn-service-banner-desc">
                 H N Khandhar provides professional Home Loan consultancy services
                 including eligibility check, document preparation, bank coordination,
@@ -53,7 +53,7 @@ function Homelone() {
 
       <div id="service-details-area" className="service-details bg-sky pd-bottom-100">
         <div className="container">
-          <img src="/assets/img/10.png.jpg" className="hn-service-hero-img" alt="Home Loan Consultancy Services" />
+          <img src="/assets/img/10.webp" width={1200} height={800} fetchPriority="high" className="hn-service-hero-img" alt="Home Loan Consultancy Services" />
           <h2>Trusted Home Loan Consultancy &amp; Approval Assistance Services</h2>
           <p>
             H N Khandhar provides complete Home Loan consultancy services for individuals,

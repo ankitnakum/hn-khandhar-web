@@ -28,12 +28,12 @@ function Accounting() {
         <div className="container">
           <div className="row justify-content-center">
             <div className="col-lg-10">
-              <h4 style={{ color: '#fa6400', fontWeight: 600, letterSpacing: '1px', marginBottom: '15px' }}>
+              <p className="hn-eyebrow">
                 ACCOUNTING SERVICES
-              </h4>
-              <h3 className="hn-service-banner-title">
+              </p>
+              <h1 className="hn-service-banner-title">
                 Professional Accounting, Bookkeeping &amp; Financial Reporting Solutions
-              </h3>
+              </h1>
               <p className="hn-service-banner-desc">
                 We provide complete accounting services including bookkeeping, ledger maintenance, GST-ready records,
                 expense tracking, financial statements and business accounting support.
@@ -51,7 +51,7 @@ function Accounting() {
 
       <div id="service-details-area" className="service-details bg-sky pd-bottom-100">
         <div className="container">
-          <img src="/assets/img/9.png.jpg" className="hn-service-hero-img" alt="Accounting Services" />
+          <img src="/assets/img/9.webp" width={1200} height={800} fetchPriority="high" className="hn-service-hero-img" alt="Accounting Services" />
           <h2>Professional Accounting &amp; Bookkeeping Services for Businesses</h2>
           <p>
             We provide complete accounting solutions for individuals, startups, and businesses including bookkeeping,

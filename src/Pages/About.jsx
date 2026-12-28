@@ -66,13 +66,22 @@ function Bglight() {
                   aria-label="Learn more about H.N. Khandhar services or schedule a consultation"
                   onClick={() => setModalOpen(true)}
                 >
-                  <i className="fa fa-play" aria-hidden="true" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="#ffffff"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
                 </button>
               </div>
             </div>
             <div className="banner-content-area">
-              <p>From</p>
-              <h2>1990</h2>
+              <p>GST Since</p>
+              <h2>2017</h2>
             </div>
           </div>
         </div>

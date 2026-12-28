@@ -191,7 +191,7 @@ function Header() {
             <div className="hn-drawer-section">
               <h3 className="hn-drawer-heading">Contact Details</h3>
               <p className="mb-2">
-                <i className="fas fa-location-dot me-2 hn-accent-icon" aria-hidden="true" />
+                <i className="fas fa-map-marker-alt me-2 hn-accent-icon" aria-hidden="true" />
                 Shop No. 17, First Floor, Hotel Indraprasth, Porbandar, Gujarat - 360575, India.
               </p>
               <p className="mb-2">

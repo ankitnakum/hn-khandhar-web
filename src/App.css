@@ -61,6 +61,11 @@ h1, h2, h3, h4, h5, h6,
   border-radius: 12px 0 0 0;
 }
 
+.banner-video-area-2 .banner-content-area::before {
+  content: none !important;
+  display: none !important;
+}
+
 .hn-video-play-btn {
   border: 0;
   cursor: pointer;

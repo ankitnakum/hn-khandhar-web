@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import HNLogo from "./HNLogo";
 
 const LEGAL_CONTENT = {
   privacy: {
@@ -34,7 +35,11 @@ function Footer() {
               {/* COMPANY INFO */}
               <div className="col-lg-3 col-md-6">
                 <div className="footer-box">
-                  <h2 className="footer-logo">H.N. Khandhar</h2>
+                  <div className="footer-logo">
+                    <Link to="/" aria-label="H.N. Khandhar Home" className="text-decoration-none d-inline-flex">
+                      <HNLogo height={46} variant="light" />
+                    </Link>
+                  </div>
                   <p className="footer-text">
                     Professional Accounting, GST, Income Tax, Business Registration
                     and Financial Services in Porbandar with trusted consultancy

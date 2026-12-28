@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import HNLogo from "./HNLogo";
 
 const SERVICE_LINKS = [
   { to: "/service", label: "All Services" },
@@ -69,7 +70,9 @@ function Header() {
           </div>
 
           <div className="logo">
-            <Link to="/" aria-label="H.N. Khandhar Home">H.N</Link>
+            <Link to="/" aria-label="H.N. Khandhar Home">
+              <HNLogo height={38} variant="dark" />
+            </Link>
           </div>
 
           <div
@@ -158,7 +161,9 @@ function Header() {
             aria-label="Firm information and quick navigation"
           >
             <div className="hn-drawer-header">
-              <h2 className="h4 mb-0">H.N. Khandhar</h2>
+              <Link to="/" aria-label="H.N. Khandhar Home" className="text-decoration-none">
+                <HNLogo height={36} variant="dark" />
+              </Link>
               <button
                 type="button"
                 className="hn-drawer-close"

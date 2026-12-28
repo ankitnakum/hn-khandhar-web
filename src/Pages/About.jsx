@@ -48,26 +48,26 @@ function Bannerarea() {
   );
 }
 function Bglight() {
+  const [modalOpen, setModalOpen] = useState(false);
+
   return (
     <>
       <div className="bg-light">
         <div className="container">
           <div className="banner-video-area banner-video-area-2">
-          
             <div className="slider banner-slider">
               <div
                 className="slide-item text-center"
                 style={{ backgroundImage: 'url("/assets/img/bg/2.webp")' }}
               >
-                <a
-                  className="video-play-btn"
-                  href="https://www.youtube.com/watch?v=Wimkqo8gDZ0"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Watch firm introduction video"
+                <button
+                  type="button"
+                  className="video-play-btn hn-video-play-btn"
+                  aria-label="Learn more about H.N. Khandhar services or schedule a consultation"
+                  onClick={() => setModalOpen(true)}
                 >
                   <i className="fa fa-play" aria-hidden="true" />
-                </a>
+                </button>
               </div>
             </div>
             <div className="banner-content-area">
@@ -77,6 +77,51 @@ function Bglight() {
           </div>
         </div>
       </div>
+
+      {modalOpen && (
+        <div
+          className="hn-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="hn-intro-modal-title"
+          onClick={() => setModalOpen(false)}
+        >
+          <div className="hn-modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="d-flex justify-content-between align-items-center mb-3">
+              <h3 id="hn-intro-modal-title" className="h4 mb-0">
+                H.N. Khandhar — Trusted Financial Consultancy
+              </h3>
+              <button
+                type="button"
+                className="btn-close"
+                aria-label="Close"
+                onClick={() => setModalOpen(false)}
+              />
+            </div>
+            <p className="text-muted mb-3">
+              Serving businesses, shop owners, and individuals in Porbandar with
+              Accounting, GST Registration &amp; Returns, Income Tax Filing, TDS &amp; TCS,
+              PAN, TAN, and Home Loan consultancy.
+            </p>
+            <p className="text-muted mb-4">
+              Have a question about tax compliance or bookkeeping? Reach out to schedule
+              a consultation directly with our office.
+            </p>
+            <div className="d-flex flex-wrap gap-2">
+              <Link
+                to="/contact"
+                className="btn btn-dark"
+                onClick={() => setModalOpen(false)}
+              >
+                Schedule a Consultation
+              </Link>
+              <a href="tel:+919624454507" className="btn btn-outline-dark">
+                Call +91 96244 54507
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

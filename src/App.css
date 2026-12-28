@@ -3,9 +3,67 @@
 ========================= */
 
 html,
-body {
+body,
+#root {
   overflow-x: hidden;
   max-width: 100%;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.hn-hero-title {
+  font-size: clamp(2rem, 8vw, 4.5rem) !important;
+  line-height: 1.15 !important;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Stats watermark overlap fix */
+.counter-area-inner {
+  position: relative;
+  overflow: hidden;
+}
+
+.counter-area-inner .overlay-title {
+  opacity: 0.06 !important;
+  pointer-events: none;
+  z-index: 0 !important;
+  font-size: clamp(3.5rem, 15vw, 9rem) !important;
+  user-select: none;
+  line-height: 1;
+}
+
+.counter-area-inner .row,
+.counter-area-inner .single-counter-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* About video banner & "From 1990" badge corner fix */
+.banner-video-area-2 {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.banner-video-area-2 .banner-content-area {
+  position: absolute;
+  bottom: 0 !important;
+  right: 0 !important;
+  margin: 0 !important;
+  border-radius: 12px 0 0 0;
+}
+
+.hn-video-play-btn {
+  border: 0;
+  cursor: pointer;
 }
 
 .hn-skip-link {
@@ -144,7 +202,41 @@ img {
 }
 
 @media (max-width: 991px) {
+  .navbar-area .nav-container.navbar-bg {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 14px 16px !important;
+  }
+
+  .navbar-area .nav-container .logo {
+    order: 1;
+  }
+
+  .navbar-area .nav-container .responsive-mobile-menu {
+    order: 2;
+    position: static !important;
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  .navbar-area .nav-container .toggle-btn {
+    position: static !important;
+    top: 0 !important;
+    right: auto !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin: 0 !important;
+  }
+
   .navbar-area .nav-container .navbar-collapse {
+    order: 3;
+    width: 100%;
     max-height: 80vh;
     overflow-y: auto;
     background: #fff;
@@ -541,13 +633,18 @@ img {
 }
 
 .hn-footer-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: #c2410c;
   color: #fff;
   border: 0;
   border-radius: 6px;
-  padding: 8px 18px;
+  padding: 14px 28px;
+  line-height: 1.2;
   font-weight: 600;
   text-decoration: none;
+  text-align: center;
 }
 
 .hn-footer-cta:hover {

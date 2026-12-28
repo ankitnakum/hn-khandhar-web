@@ -158,10 +158,6 @@ function Footer() {
                     >
                       Terms &amp; Services
                     </button>
-                    <span className="mx-2">|</span>
-                    <Link to="/admin" className="hn-link-btn">
-                      Admin
-                    </Link>
                   </p>
                 </div>
               </div>

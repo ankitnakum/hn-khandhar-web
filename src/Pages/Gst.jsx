@@ -84,8 +84,8 @@ function Gst() {
             <div className="row g-4">
               <div className="col-lg-3 col-md-6">
                 <div className="single-counter-inner text-center">
-                  <h2><span className="counter">10</span> +</h2>
-                  <h3 className="h6">Years of GST Experience</h3>
+                  <h2><span className="counter">9</span> +</h2>
+                  <h3 className="h6">Years of GST Experience (Since 2017)</h3>
                 </div>
               </div>
               <div className="col-lg-3 col-md-6">

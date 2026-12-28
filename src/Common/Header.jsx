@@ -72,17 +72,6 @@ function Header() {
             <Link to="/" aria-label="H.N. Khandhar Home">H.N</Link>
           </div>
 
-          <div className="nav-right-part nav-right-part-mobile">
-            <button
-              type="button"
-              className="menubar border-0 bg-transparent p-0"
-              aria-label="Open firm information drawer"
-              onClick={() => setDrawerOpen(true)}
-            >
-              <img src="/assets/img/icon/11.svg" alt="" width={24} height={24} />
-            </button>
-          </div>
-
           <div
             className={`collapse navbar-collapse ${menuOpen ? "sopen show" : ""}`}
             id="itech_main_menu"
@@ -220,11 +209,8 @@ function Header() {
             </div>
 
             <div className="hn-drawer-actions">
-              <Link to="/contact" className="btn btn-black border-radius w-100 mb-2">
+              <Link to="/contact" className="btn btn-black border-radius w-100">
                 Book Consultation
-              </Link>
-              <Link to="/admin" className="btn btn-outline-dark border-radius w-100">
-                Admin Portal
               </Link>
             </div>
           </aside>

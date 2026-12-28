@@ -876,3 +876,147 @@ img {
     margin-bottom: 8px;
   }
 }
+
+/* =========================
+   FLUID SPACING & LAYOUT CONSISTENCY
+   (Desktop 1440px, Laptop 1024px, Tablet 768px, Mobile 375px)
+========================= */
+
+.container,
+.container-fluid {
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+.intro-area,
+.about-area,
+.planning-area,
+.case-study-area,
+.team-area,
+.service-area,
+.service-details,
+.counter-area,
+.call-to-action-area,
+.contact-page-area,
+.hn-faq-section {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.intro-area .row,
+.planning-area .row,
+.case-study-area .row,
+.service-area .row,
+.counter-area .row,
+.team-area .row,
+.about-area .row {
+  row-gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.intro-area-inner,
+.single-service-inner,
+.single-case-study-inner,
+.single-counter-inner,
+.service-box,
+.footer-box {
+  margin-bottom: 0;
+}
+
+.footer-overlay {
+  padding-block: clamp(2.5rem, 6vw, 4rem) clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.footer-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-contact-item {
+  gap: 0.875rem;
+  margin-bottom: 1.125rem;
+}
+
+.btn-wrap,
+.hn-drawer-actions,
+.mission-vision-tab {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 991px) {
+  .intro-area-inner,
+  .single-service-inner,
+  .single-case-study-inner,
+  .single-counter-inner,
+  .footer-box {
+    margin-bottom: 1.25rem;
+  }
+
+  .btn,
+  .btn-black,
+  .btn-border-base,
+  .hn-footer-cta,
+  .hn-link-btn,
+  .read-more-text,
+  .hn-footer-links a,
+  .hn-drawer-links a,
+  .accordion-button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+  }
+
+  .accordion-button {
+    display: flex;
+    width: 100%;
+  }
+
+  .hn-link-btn {
+    padding: 0.5rem 0.75rem;
+    justify-content: center;
+  }
+
+  .hn-footer-links a,
+  .hn-drawer-links a {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .footer-contact-item a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .banner-call a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.625rem 1.25rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .contact-page-inner {
+    padding: clamp(1.25rem, 4vw, 2rem);
+  }
+
+  .working-hours {
+    padding: 1rem;
+  }
+
+  .work-row {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-block: 0.625rem;
+  }
+
+  .hn-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+}

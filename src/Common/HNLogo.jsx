@@ -8,9 +8,10 @@ export default function HNLogo({
   className = "",
 }) {
   const gradId = useId().replace(/:/g, "");
-  const titleColor = variant === "light" ? "#ffffff" : "#14181f";
-  const subColor = variant === "light" ? "#d2d2d2" : "#555555";
-  const textScale = Math.max(0.75, height / 42);
+  const iconSize = Math.max(height, 42);
+  const titleColor = variant === "light" ? "#ffffff" : "#111827";
+  const subColor = variant === "light" ? "#FDBA74" : "#EA580C";
+  const textScale = Math.max(0.82, iconSize / 42);
 
   return (
     <span
@@ -18,7 +19,7 @@ export default function HNLogo({
       style={{
         display: "inline-flex",
         alignItems: "center",
-        gap: `${Math.round(10 * textScale)}px`,
+        gap: `${Math.round(11 * textScale)}px`,
         background: "transparent",
         textDecoration: "none",
         lineHeight: 1,
@@ -28,8 +29,8 @@ export default function HNLogo({
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 64 64"
-        width={height}
-        height={height}
+        width={iconSize}
+        height={iconSize}
         role="img"
         aria-label={showText ? "" : "H.N. Khandhar logo"}
         aria-hidden={showText}
@@ -37,59 +38,35 @@ export default function HNLogo({
       >
         <defs>
           <linearGradient id={`hn-grad-${gradId}`} x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#FF6B00" />
-            <stop offset="100%" stopColor="#FFA726" />
+            <stop offset="0%" stopColor="#FF5500" />
+            <stop offset="100%" stopColor="#FF9900" />
           </linearGradient>
         </defs>
 
-        {/* Geometric Hexagon Shield Outline */}
+        {/* Solid Deep Charcoal/Navy Hexagon Badge */}
         <path
-          d="M32 3.5 L56.5 17.5 L56.5 46.5 L32 60.5 L7.5 46.5 L7.5 17.5 Z"
-          fill="none"
+          d="M32 2.5 L57.5 17.2 L57.5 46.8 L32 61.5 L6.5 46.8 L6.5 17.2 Z"
+          fill="#111827"
           stroke={`url(#hn-grad-${gradId})`}
-          strokeWidth="3.2"
+          strokeWidth="2.6"
           strokeLinejoin="round"
         />
 
-        {/* Subtle Inner Accent Line */}
-        <path
-          d="M32 8.5 L52 20 L52 44 L32 55.5 L12 44 L12 20 Z"
-          fill="none"
-          stroke={`url(#hn-grad-${gradId})`}
-          strokeWidth="0.9"
-          strokeOpacity="0.45"
-          strokeLinejoin="round"
-        />
-
-        {/* Interlocking H + N Monogram with Upward Growth Arrow */}
-        <g
-          fill="none"
-          stroke={`url(#hn-grad-${gradId})`}
-          strokeWidth="4.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
+        {/* Bold Solid Filled H + N Monogram with Upward Growth Arrow */}
+        <g fill={`url(#hn-grad-${gradId})`}>
           {/* Left vertical bar of H */}
-          <path d="M19 42 V22" />
-          {/* Crossbar connecting H to shared middle bar */}
-          <path d="M19 32 H30" />
+          <rect x="14.5" y="19" width="6.2" height="26" rx="1.4" />
+          {/* Crossbar of H */}
+          <rect x="19" y="29" width="11.5" height="6" />
           {/* Shared middle bar (right of H / left of N) */}
-          <path d="M30 42 V22" />
-          {/* Diagonal upward growth stroke of N */}
-          <path d="M30 42 L44.5 22" />
+          <rect x="28.2" y="19" width="6.2" height="26" rx="1.4" />
+          {/* Ascending diagonal stroke of N leading into arrow */}
+          <path d="M29.4 41.8 L43.4 20.6 L48.2 23.6 L34.2 44.8 Z" />
           {/* Right vertical bar of N */}
-          <path d="M44.5 42 V22" />
+          <rect x="43.3" y="24" width="6.2" height="21" rx="1.4" />
+          {/* Bold upward growth arrow tip */}
+          <path d="M38.8 18.2 L50.8 16.5 L49.4 28.2 L45.3 24.4 L42.2 21.5 Z" />
         </g>
-
-        {/* Subtle Growth Arrow Tip at top of N diagonal */}
-        <path
-          d="M39.5 21.5 H45.5 V27.5"
-          fill="none"
-          stroke="#FFA726"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
       </svg>
 
       {showText && (
@@ -108,7 +85,7 @@ export default function HNLogo({
               fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
               fontWeight: 800,
               fontSize: `${(1.12 * textScale).toFixed(3)}rem`,
-              letterSpacing: "0.04em",
+              letterSpacing: "0.03em",
               color: titleColor,
               lineHeight: 1.05,
               whiteSpace: "nowrap",
@@ -120,8 +97,8 @@ export default function HNLogo({
             className="hn-logo-sub"
             style={{
               fontFamily: "'Inter', sans-serif",
-              fontWeight: 600,
-              fontSize: `${(0.6 * textScale).toFixed(3)}rem`,
+              fontWeight: 700,
+              fontSize: `${(0.62 * textScale).toFixed(3)}rem`,
               letterSpacing: "0.14em",
               color: subColor,
               marginTop: `${Math.max(2, Math.round(3 * textScale))}px`,

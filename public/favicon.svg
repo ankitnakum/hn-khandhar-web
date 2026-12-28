@@ -1,36 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
     <linearGradient id="hn-fav-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF6B00" />
-      <stop offset="100%" stop-color="#FFA726" />
+      <stop offset="0%" stop-color="#FF5500" />
+      <stop offset="100%" stop-color="#FF9900" />
     </linearGradient>
   </defs>
   <path
-    d="M32 3.5 L56.5 17.5 L56.5 46.5 L32 60.5 L7.5 46.5 L7.5 17.5 Z"
-    fill="none"
+    d="M32 2.5 L57.5 17.2 L57.5 46.8 L32 61.5 L6.5 46.8 L6.5 17.2 Z"
+    fill="#111827"
     stroke="url(#hn-fav-grad)"
-    stroke-width="3.6"
+    stroke-width="2.8"
     stroke-linejoin="round"
   />
-  <g
-    fill="none"
-    stroke="url(#hn-fav-grad)"
-    stroke-width="4.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  >
-    <path d="M19 42 V22" />
-    <path d="M19 32 H30" />
-    <path d="M30 42 V22" />
-    <path d="M30 42 L44.5 22" />
-    <path d="M44.5 42 V22" />
+  <g fill="url(#hn-fav-grad)">
+    <rect x="14.5" y="19" width="6.2" height="26" rx="1.4" />
+    <rect x="19" y="29" width="11.5" height="6" />
+    <rect x="28.2" y="19" width="6.2" height="26" rx="1.4" />
+    <path d="M29.4 41.8 L43.4 20.6 L48.2 23.6 L34.2 44.8 Z" />
+    <rect x="43.3" y="24" width="6.2" height="21" rx="1.4" />
+    <path d="M38.8 18.2 L50.8 16.5 L49.4 28.2 L45.3 24.4 L42.2 21.5 Z" />
   </g>
-  <path
-    d="M39.5 21.5 H45.5 V27.5"
-    fill="none"
-    stroke="#FFA726"
-    stroke-width="3.4"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
 </svg>

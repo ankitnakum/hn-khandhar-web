@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes, Navigate, useLocation } from 'react-route
 import Admin from './Pages/Admin';
 import Header from './Common/Header';
 import Footer from './Common/Footer';
+import WhatsAppButton from './Common/WhatsAppButton';
 import Home from './Pages/Home';
 import Service from './Pages/Service';
 import About from './Pages/About';
@@ -103,6 +104,7 @@ function AppContent() {
       )}
 
       {!isAdmin && <Footer />}
+      {!isAdmin && <WhatsAppButton />}
     </>
   );
 }

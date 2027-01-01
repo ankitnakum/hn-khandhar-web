@@ -26,7 +26,7 @@ function Banner(){
     <div className="row">
       <div className="col-xl-7 col-lg-9">
         <p className="hn-eyebrow">Hi, we’re H.N. Khandhar</p>
-        <h1 className="hn-hero-title">Professional Accounting &amp; Tax Services</h1>
+        <h1 className="hn-hero-title">Professional Accounting &amp; Tax Consultancy</h1>
       </div>
       <div className="col-xl-4 offset-xl-1 col-lg-9 mt-3 mt-xl-0 align-self-center">
         <p>  We provide complete Accounting, GST, Income Tax, TDS, TCS,
